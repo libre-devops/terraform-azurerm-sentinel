@@ -51,14 +51,14 @@ Root object was present, but now absent"), so indicator seeding through Terrafor
 Ingest TI through the threat_intelligence / microsoft_threat_intelligence / TAXII data connectors
 (see the sentinel-data-connector module) or the upload indicators API instead.
 
-Requires Terraform >= 1.9 and azurerm >= 4.0.
+Requires Terraform >= 1.17 and azurerm >= 5.0.
 
 ## Usage
 
 ```hcl
 module "sentinel" {
   source  = "libre-devops/sentinel/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   workspace_id = module.log_analytics.workspace_ids["log-ldo-uks-prd-001"]
 }
@@ -67,7 +67,7 @@ module "sentinel" {
 # A second, metadata-only call describes content those modules created:
 module "sentinel_metadata" {
   source  = "libre-devops/sentinel/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   workspace_id      = module.log_analytics.workspace_ids["log-ldo-uks-prd-001"]
   create_onboarding = false
@@ -125,16 +125,16 @@ The Requirements, Providers, Inputs, Outputs, and Resources below are generated 
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0, < 2.0.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.17.0, < 2.0.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 5.0.0, < 6.0.0 |
 | <a name="requirement_time"></a> [time](#requirement\_time) | >= 0.9.0, < 1.0.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 5.0.0, < 6.0.0 |
 | <a name="provider_time"></a> [time](#provider\_time) | >= 0.9.0, < 1.0.0 |
 
 ## Modules
@@ -144,7 +144,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_sentinel_log_analytics_workspace_onboarding.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sentinel_log_analytics_workspace_onboarding) | resource |
 | [azurerm_sentinel_metadata.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sentinel_metadata) | resource |
 | [time_sleep.onboarding_settle](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/sleep) | resource |
@@ -152,7 +152,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_create_onboarding"></a> [create\_onboarding](#input\_create\_onboarding) | Whether this call onboards the workspace to Sentinel. Leave true on the one call that owns the<br/>onboarding; set false for additional calls against an already onboarded workspace (for example a<br/>metadata-only call describing content other modules created, which cannot live in the onboarding<br/>call when that content itself waits for the onboarding). | `bool` | `true` | no |
 | <a name="input_customer_managed_key_enabled"></a> [customer\_managed\_key\_enabled](#input\_customer\_managed\_key\_enabled) | Whether the Sentinel workspace uses a customer-managed key. CMK must already be enabled on the<br/>Log Analytics workspace and the Key Vault access policy in place. NOTE: once a workspace is<br/>onboarded with this set to true it cannot be onboarded again with it set to false. | `bool` | `false` | no |
 | <a name="input_onboarding_settle_duration"></a> [onboarding\_settle\_duration](#input\_onboarding\_settle\_duration) | How long to wait after onboarding before the onboarding\_id output resolves (and metadata is created). The SecurityInsights service intermittently fails read-after-create on children created seconds after a fresh onboarding; the delay is threaded through onboarding\_id so downstream modules inherit it. Set "0s" to disable. | `string` | `"30s"` | no |
@@ -162,7 +162,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_customer_managed_key_enabled"></a> [customer\_managed\_key\_enabled](#output\_customer\_managed\_key\_enabled) | Whether the Sentinel workspace was onboarded with a customer-managed key (null when create\_onboarding is false). |
 | <a name="output_onboarding_id"></a> [onboarding\_id](#output\_onboarding\_id) | The id of the Sentinel workspace onboarding (an onboardingStates id), or null when create\_onboarding is false. Hand this to the other sentinel-* modules: they parse the workspace id back out of it, which makes the onboarding dependency (and the settle delay) explicit. |
 | <a name="output_sentinel_metadata"></a> [sentinel\_metadata](#output\_sentinel\_metadata) | Map of metadata name to the full metadata object. |

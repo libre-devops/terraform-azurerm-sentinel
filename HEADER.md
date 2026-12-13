@@ -51,14 +51,14 @@ Root object was present, but now absent"), so indicator seeding through Terrafor
 Ingest TI through the threat_intelligence / microsoft_threat_intelligence / TAXII data connectors
 (see the sentinel-data-connector module) or the upload indicators API instead.
 
-Requires Terraform >= 1.9 and azurerm >= 4.0.
+Requires Terraform >= 1.17 and azurerm >= 5.0.
 
 ## Usage
 
 ```hcl
 module "sentinel" {
   source  = "libre-devops/sentinel/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   workspace_id = module.log_analytics.workspace_ids["log-ldo-uks-prd-001"]
 }
@@ -67,7 +67,7 @@ module "sentinel" {
 # A second, metadata-only call describes content those modules created:
 module "sentinel_metadata" {
   source  = "libre-devops/sentinel/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   workspace_id      = module.log_analytics.workspace_ids["log-ldo-uks-prd-001"]
   create_onboarding = false
